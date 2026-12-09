@@ -1,0 +1,174 @@
+@doc view=2.2 blocks=98 paras=93 tables=4 parts=18 legend=read.py --legend paraid=blocks(+98 inside cells/notes: --raw)
+@fmt &a=before=0.15pt
+@fmt &a2=before=0.1pt
+@fmt &a3=align=left;line=1x;snapGrid=off;vAlign=baseline
+@fmt &a4=align=left;snapGrid=off;vAlign=baseline
+@fmt &FangSo=font=FangSong_GB2312
+@fmt &Calibr=font=Calibri
+@fmt aliases above are assigned per document and are not comparable across files (same name ≠ same meaning)
+@style 1* count=120 "Normal" p:&a3 r:color=#000000;font=Arial;lang=en/ar;size=10.5pt;-snapGrid
+@style 6 count=34 "Table Text" p:&a3 r:color=#000000;&FangSo;lang=en/ar;size=12pt;-snapGrid
+@style 2 count=24 "Body Text" p:&a3 r:color=#000000;font=Arial;lang=en/ar;size=10.5pt;-snapGrid
+@style 5 table count=4 "Table Normal" p: r:font=Arial
+[0 #3C8C1380 @2 line=1.0625x]
+[1 #023158A2 @2 line=1.06667x]
+[2 #60C195FA @2 line=1.06667x]
+[3 #4B9A5611 before=5.05pt;indL=0.65pt;line=0.958333x charSpacing=-0.3pt;font=黑体;size=15.5pt] 附件
+[4 #11CD1B62 before=20.1pt;indL=63.85pt;line=0.9x charSpacing=0.35pt;font=方正小标宋简体;size=21.5pt] 2026 年大学生职业生涯规划大赛
+ └ hint=eastAsia;lang=en/zh "6"
+[5 #6B63795F indL=143.45pt;outline=0 charSpacing=0.45pt;font=方正小标宋简体;size=21.5pt] 职业生涯规划书
+[6 #42EDE7D3 @2 line=1.19583x]
+[7 #0511CF99 @2 line=1.2x]
+[8 #3A30A753 @2 line=1.2x]
+[9 #69E10EE6 @2 line=1.19583x]
+[10 #3CBF17F8 before=5.05pt;indL=63.95pt;line=0.920833x &FangSo;size=15.5pt] 作品名称：                              
+ └ charSpacing=0.3pt "作品名称：" · u=single "     …    "
+@range [11–13] @2 line=1.00417x (range facts apply to every block in the range and are not repeated on block lines; same below)
+[11 #1CF4DD83]
+[12 #04FD6084]
+[13 #22FD7BA6]
+[14 #00504827 before=5.05pt;indL=63.95pt;line=0.920833x &FangSo;size=15.5pt] 作者姓名：                              
+ └ charSpacing=0.3pt "作者姓名：" · u=single "     …    "
+@range [15–17] @2 line=1.00417x
+[15 #2141DD51]
+[16 #0CB3CD25]
+[17 #1944FC2D]
+[18 #7E4BF605 before=5.1pt;indL=64.7pt;line=0.920833x charSpacing=0.05pt;&FangSo;size=15.5pt;u=single] 学校全称：                              
+[19 #15D4D541 before=0.65pt]
+@range [20–26] before=0.6pt
+[20 #010C625D]
+[21 #2DFC9D0B]
+[22 #5E2C5B7F]
+[23 #52A23E39]
+[24 #5A03E1A1]
+[25 #5679722B]
+[26 #41FDFFE1]
+[27 table 2×2 cols=208.45pt/158.85pt style=5 w=367.3pt borders=none layout=fixed mar=0pt/-/0pt/- cellr:charSpacing=0.15pt;color=#000000;&FangSo;lang=en/ar;size=15.5pt c1[va=top;w=208.45pt]{&a4} c2[va=top;w=158.85pt]{align=right;snapGrid=off;vAlign=baseline}]
+  r1 | 组别： □1.成长赛道职教组 | □2.就业赛道职教组
+   └ r1 h=22.9pt+ · c1 before=0.05pt;line=0.908333x charSpacing=-4.2pt " " · &Calibr "1." · c2 before=0.05pt;line=0.908333x &Calibr "2."
+  r2 | □3.成长赛道高教组 | □4.就业赛道高教组
+   └ r2 h=22.95pt+ · c1 before=7.05pt;indL=49.65pt;line=0.7625x &Calibr "3." · c2 before=7.05pt;line=0.7625x &Calibr "4."
+[28 #511820C8 empty]
+[29 #169DBECD §]
+@sec [0-29] 595.3ptx841.95pt margin=71.55pt/73.95pt/41.4pt/80.25pt cols=1 ftr:default=footer1.xml
+[30 #2AB00AB5 @2 line=1.2125x]
+[31 #69C00380 @2 line=1.2125x]
+[32 #1CBDB811 @2 line=1.21667x]
+[33 #07C17463 before=5.7pt;indL=27.6pt;line=0.945833x charSpacing=0.45pt;font=黑体;size=17.5pt] 一、职业生涯规划基本信息及职业体验感悟表
+[34 #37122F30 line=7.7pt!]
+[35 table 11×5 cols=76.2pt/134.55pt/70.8pt/120.45pt/93.05pt style=5 w=495.05pt borders=top:0.25pt+left:0.25pt+bottom:0.25pt+right:0.25pt+insideH:0.25pt+insideV:0.25pt layout=fixed indent=0.1pt mar=0pt/-/0pt/- cellr:color=#000000;&FangSo;lang=en/ar;size=12pt row:h=30.25pt+ c1[va=top;w=76.2pt]{&a4} c2[va=top;w=134.55pt]{&a3} c3[va=top;w=70.8pt]{&a4} c4[va=top;w=120.45pt]{&a3} c5[va=top;w=93.05pt]{&a4}]
+  r1 | 姓 名 |  | 出生年月 |  | ¶¶¶¶照片
+   └ r1 h=30.45pt+ · c1 @6 before=13.95pt;indL=20.95pt;line=0.9x charSpacing=5.15pt " " · c3 @6 before=13.95pt;indL=13.2pt;line=0.895833x · c5 rowspan=4 line=1.15417x ¶2:line=1.15833x ¶3:line=1.15833x ¶4:line=1.15833x @6 ¶5:before=3.9pt;indL=35.75pt;line=0.891667x
+  r2 | 性 别 |  | 民 族 |  | ^
+   └ c1 @6 before=13.75pt;indL=21.2pt;line=0.891667x charSpacing=5.35pt " " · c3 @6 before=13.75pt;indL=19.9pt;line=0.908333x charSpacing=5.3pt " " · c5 line=1x
+  r3 | 籍  贯 |  | 生源地 |  | ^
+   └ c1 @6 before=13.85pt;indL=20.6pt;line=0.891667x charSpacing=0.4pt "  " · c3 @6 before=13.85pt;indL=18.45pt;line=0.904167x · c5 line=1x
+  r4 | 专  业 |  | 年  级 |  | ^
+   └ c1 @6 before=13.85pt;indL=20.85pt;line=0.904167x charSpacing=0.45pt "  " · c3 @6 before=13.8pt;indL=17.8pt;line=0.9x charSpacing=0.5pt "  " · c5 line=1x
+  r5 | 兴趣、特长 | 
+   └ c1 @6 before=13.8pt;indL=8.95pt;line=0.891667x · c2 colspan=4 w=418.85pt
+  r6 | 目标职业 |  | 目标城市 | 
+   └ c1 @6 before=13.8pt;indL=16.6pt;line=0.9x · c3 @6 before=13.8pt;indL=13.85pt;line=0.9x · c4 colspan=2 w=213.5pt
+  r7 | 目标职业理¶¶由（100 字以¶¶内） | 
+   └ r7 h=90.2pt+ · c1 @6 before=13.75pt;indL=10.6pt;line=0.9x ¶2:line=1x @6 ¶3:before=3.9pt;indL=7.45pt;line=0.891667x &FangSo "由（" · &Calibr "100" · charSpacing=1.7pt;&Calibr " " · &FangSo "字以" ¶4:line=1.00417x @6 ¶5:before=3.9pt;indL=28.15pt;line=0.9x · c2 colspan=4 w=418.85pt
+  r8 | 备选职业 | ¶1.                                                     2.
+   └ c1 @6 before=13.8pt;indL=14.6pt;line=0.9x · c2 colspan=4 w=418.85pt line=1.04167x ¶2:before=3.65pt;indL=6.15pt;line=0.754167x
+  r9 | 是否有职业¶¶体验 |  | 职业体验单¶位 | 
+   └ r9 h=60.2pt+ · c1 @6 before=13.9pt;indL=8.25pt;line=0.895833x ¶2:line=1x @6 ¶3:before=3.9pt;indL=26.2pt;line=0.9x · c3 @6 before=13.9pt;indL=6.2pt;line=0.9x @6 ¶2:before=15.9pt;indL=29.5pt;line=0.891667x · c4 colspan=2 w=213.5pt
+  r10 | 职业体验时¶¶间 | ¶¶共计     天 | ¶¶体验形式 | ¶¶□ 实习实践    □观察调研
+   └ r10 h=60.2pt+ · c1 @6 before=13.95pt;indL=9pt;line=0.895833x ¶2:line=1.00417x @6 ¶3:before=3.9pt;indL=33.75pt;line=0.895833x · c2 line=1.03333x ¶2:line=1.0375x @6 ¶3:before=3.9pt;indL=23.75pt;line=0.9x charSpacing=0.15pt "     " · c3 line=1.03333x ¶2:line=1.0375x @6 ¶3:before=3.9pt;indL=11.4pt;line=0.9x · c4 colspan=2 w=213.5pt line=1.03333x ¶2:line=1.0375x @6 ¶3:before=3.9pt;indL=40.15pt;line=0.9x &Calibr "□" (1st) · charSpacing=-1.45pt;&Calibr " " (1st) · &FangSo "实习实践" · charSpacing=0.2pt;&FangSo "    " · &Calibr "□" (2nd) · &FangSo "观察调研"
+  r11 | ¶¶¶职业体验感¶悟（1000 字¶¶以内） | 
+   └ r11 h=152.8pt+ · c1 line=1.1375x ¶2:line=1.1375x ¶3:line=1.14167x @6 ¶4:before=3.9pt;indL=9pt;line=0.9x @6 ¶5:before=15.9pt;indL=7.15pt;line=0.891667x &FangSo "悟（" · &Calibr "1000" · charSpacing=1.55pt;&Calibr " " · &FangSo "字" ¶6:line=1.00833x @6 ¶7:before=3.9pt;indL=22.1pt;line=0.9x;outline=0 · c2 colspan=4 w=418.85pt
+[36 #1E3C1B6D empty]
+[37 #7DD31F6F §]
+@sec [30-37] 595.3ptx841.95pt margin=71.55pt/47.15pt/41.4pt/52.8pt cols=1 ftr:default=footer2.xml
+[38 #7ED2D81B @2 line=1.2125x]
+[39 #08964FB0 @2 line=1.21667x]
+[40 #298EDEF9 @2 line=1.21667x]
+[41 #5099D065 before=5.7pt;indL=21.15pt;line=0.95x charSpacing=0.35pt;font=黑体;size=17.5pt] 二、职业生涯规划书
+[42 #1533DF0E line=7.55pt!]
+[43 table 2×1 cols=482.15pt style=5 w=482.15pt borders=top:0.25pt+left:0.25pt+bottom:0.25pt+right:0.25pt+insideH:0.25pt+insideV:0.25pt layout=fixed indent=0.1pt mar=0pt/-/0pt/- cellr:color=#000000;&FangSo;lang=en/ar;size=12pt c1[va=top;w=482.15pt]{&a4}]
+  r1 | 1 、 自我认知（主要从优劣势、个人兴趣等方面分析自我，并运用人才测评工具评估）
+   └ r1 h=303.75pt+ · c1 @6 before=13.95pt;indL=6.4pt;line=0.891667x &Calibr "1" · charSpacing=-0.8pt;&Calibr " " (1st) · charSpacing=-3.4pt " " (2nd)
+  r2 | 2 、职业认知（应用文献检索等方法介绍整体就业趋势、 目标行业的行业现状、工作内容、 对生活的影响等情况）
+   └ r2 h=270.25pt+ · c1 @6 before=13.9pt;indL=6.05pt;indR=4.9pt;line=1.92083x charSpacing=-0.2pt;&Calibr "2" · charSpacing=-0.65pt;&Calibr " " (1st) · charSpacing=-0.2pt "、职业认知…业趋势、" · charSpacing=-3.35pt " " (2nd) · charSpacing=-0.2pt "目标行业的…作内容、" · charSpacing=-0.1pt "对生活的影响等情况）"
+[44 #1B336687 empty]
+[45 #4C53AD8F §]
+@sec [38-45] 595.3ptx841.95pt margin=71.55pt/53.6pt/41.4pt/59.25pt cols=1 ftr:default=footer3.xml
+[46 #61FDCA25 before=4.6pt]
+[47 #6F4A6103 before=4.55pt]
+[48 table 3×1 cols=482.15pt style=5 w=482.15pt borders=top:0.25pt+left:0.25pt+bottom:0.25pt+right:0.25pt+insideH:0.25pt+insideV:0.25pt layout=fixed indent=0.1pt mar=0pt/-/0pt/- cellr:color=#000000;&FangSo;lang=en/ar;size=12pt c1[va=top;w=482.15pt]{&a4}]
+  r1 | 3 、职业决策（详细描述职业目标的选择过程、备选目标，要求职业决策符合外部环境和个 人特质，正确运用评估理论和决策模型）
+   └ r1 h=239.75pt+ · c1 @6 before=13.9pt;indL=5.95pt;indR=5.35pt;line=1.925x charSpacing=-0.1pt;&Calibr "3" · charSpacing=-1.35pt;&Calibr " " (1st) · charSpacing=-0.1pt "、职业决策…选择过程" · charSpacing=-0.15pt "、备选目标…环境和个" · charSpacing=-0.05pt "人特质，正…策模型）"
+  r2 | 4 、计划与路径（个人近、中、长期的发展计划，要求符合逻辑和现实，具有可操作性）
+   └ r2 h=194.5pt+ · c1 @6 before=13.85pt;indL=5.65pt;line=0.891667x charSpacing=-1.2pt " " · &FangSo "、计划与路…操作性）"
+  r3 | 5 、 自我监控¶（要求科学设定评估方案，并制定调整方案，具有可操作性）
+   └ r3 h=180.4pt+ · c1 @6 before=13.95pt;indL=5.95pt;line=0.9x &Calibr "5" · charSpacing=-1.3pt;&Calibr " " (1st) · charSpacing=-3.35pt " " (2nd) @6 ¶2:before=15.9pt;indL=5.65pt;line=0.891667x charSpacing=-0.05pt "有可操作性）"
+[49 #0BBE71C4 empty]
+[50 #5A4F592A §]
+@sec [46-50] 595.3ptx841.95pt margin=71.55pt/53.6pt/41.4pt/59.25pt cols=1 ftr:default=footer4.xml
+@range [51–73] &a
+[51 #7C27CDFE]
+[52 #1EA9E46D]
+[53 #27A93A3D]
+[54 #16BFDB00]
+[55 #5ACA7BA7]
+[56 #608DBBAC]
+[57 #6A6D9550]
+[58 #6FB0B902]
+[59 #7D07AC00]
+[60 #175E03D0]
+[61 #07F8192D]
+[62 #01A6BE66]
+[63 #06718A3E]
+[64 #475A88B9]
+[65 #0C5798A3]
+[66 #7715A348]
+[67 #1108D196]
+[68 #2C91077D]
+[69 #3B2EA531]
+[70 #1329C784]
+[71 #51DDEE35]
+[72 #53CEE2C2]
+[73 #10184497]
+@range [74–95] &a2
+[74 #7003AB52]
+[75 #7494F457]
+[76 #259F36E6]
+[77 #6BA1329D]
+[78 #5A09A559]
+[79 #466BFC58]
+[80 #1BB1304E]
+[81 #457E82A5]
+[82 #49B35E86]
+[83 #1B95A976]
+[84 #417FFAFD]
+[85 #6B1351F8]
+[86 #4B351718]
+[87 #221160C9]
+[88 #6F4E5F53]
+[89 #24F8B5B2]
+[90 #3E5B8ED1]
+[91 #6E9E91EB]
+[92 #495A5128]
+[93 #38172D0A]
+[94 #46C576FE]
+[95 #089C4FE4]
+[96 #74B4B2C7 empty]
+@sec [51-97] 595.3ptx841.95pt margin=71.55pt/73.7pt/41.4pt/79.4pt cols=1 ftr:default=footer5.xml
+@part word/footer1.xml
+  [footer1.xml:0 #6BCBA515 align=right;line=0.970833x charSpacing=-0.5pt;font=宋体;size=14pt] - 6 -
+   └ charSpacing=0.65pt " " (1st) · charSpacing=0.35pt " " (2nd)
+@part word/footer2.xml
+  [footer2.xml:0 #1223DB2D indL=433.95pt;line=0.970833x charSpacing=-0.45pt;font=宋体;size=14pt] - 7 -
+   └ charSpacing=0.9pt " " (1st) · charSpacing=0.35pt " " (2nd)
+@part word/footer3.xml
+  [footer3.xml:0 #65541FE1 indL=427.5pt;line=0.970833x charSpacing=-0.35pt;font=宋体;size=14pt] - 8 -
+   └ charSpacing=0.6pt " " (1st) · charSpacing=0.35pt " " (2nd)
+@part word/footer4.xml
+  [footer4.xml:0 #29CCD837 indL=427.5pt;line=0.970833x charSpacing=-0.35pt;font=宋体;size=14pt] - 9 -
+   └ charSpacing=0.6pt " " (1st) · charSpacing=0.35pt " " (2nd)
+@part word/footer5.xml
+  [footer5.xml:0 #789E2E7B align=right;line=0.970833x font=宋体;size=14pt] - 10 -
+   └ charSpacing=-0.65pt "-" (1st) · charSpacing=1.5pt " " (1st) · charSpacing=-0.65pt "1" · charSpacing=-0.6pt "0" · charSpacing=0.35pt " " (2nd) · charSpacing=-0.5pt "-" (2nd)
+@skip present but not rendered (named for totality; check --raw if layout puzzles): adjustRightInd=off, autoSpaceDE=off, autoSpaceDN=off, kern, kinsoku=off, latentStyles, pgMar@footer, pgMar@gutter, pgMar@header, style@customStyle, w

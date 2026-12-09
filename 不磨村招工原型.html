@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0E7D4F">
+<title>不磨村零工对接 · 演示原型</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{
+    --green:#0E7D4F; --green-dark:#0A6340; --green-light:#E8F5EE;
+    --orange:#FF7A1A; --red:#E23B3B;
+    --ink:#1A1A1A; --ink2:#5C6169; --ink3:#9AA0A6;
+    --line:#EDEFF2; --bg:#F4F6F5; --card:#FFFFFF;
+  }
+  html,body{margin:0;padding:0;height:100%}
+  body{
+    background:#DDE3E0; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink); display:flex; justify-content:center;
+  }
+  #app{
+    position:relative; width:100%; max-width:430px; height:100vh; height:100dvh;
+    background:var(--bg); overflow:hidden; display:flex; flex-direction:column;
+    box-shadow:0 0 40px rgba(0,0,0,.12);
+  }
+
+  /* ===== 顶栏 ===== */
+  .appbar{
+    background:linear-gradient(160deg,#12885A 0%,#0E7D4F 60%,#0A6340 100%);
+    color:#fff; padding:14px 16px 12px; flex:none; position:relative;
+  }
+  .appbar .row1{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .appbar .brand{font-size:19px;font-weight:700;letter-spacing:.5px;flex:1;min-width:0}
+  .appbar .back{
+    width:30px;height:30px;flex:none;border:0;background:transparent;color:#fff;
+    font-size:26px;line-height:1;display:flex;align-items:center;justify-content:center;
+    margin-left:-6px;margin-right:2px;padding:0;
+  }
+  .appbar .brand span{font-size:12px;font-weight:400;opacity:.8;margin-left:6px}
+  .appbar .plus{
+    width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.18);
+    color:#fff;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;
+  }
+  .appbar .sub{
+    margin-top:8px;display:inline-flex;align-items:center;gap:6px;
+    font-size:12px;background:rgba(255,255,255,.14);padding:5px 10px;border-radius:20px;
+  }
+  .dot{width:6px;height:6px;border-radius:50%;background:#7CF0B0;display:inline-block}
+
+  /* 三个视图统一为纵向弹性容器，保证内部滚动区域生效 */
+  #viewList,#viewDetail,#viewPublish{display:flex;flex-direction:column;flex:1;min-height:0}
+
+  /* ===== 筛选 ===== */
+  .filters{
+    display:flex;gap:8px;overflow-x:auto;padding:12px 16px 10px;background:var(--card);
+    border-bottom:1px solid var(--line);flex:none;scrollbar-width:none;
+  }
+  .filters::-webkit-scrollbar{display:none}
+  .chip{
+    flex:none;padding:7px 15px;border-radius:18px;background:#F2F4F3;color:var(--ink2);
+    font-size:14px;border:1px solid transparent;transition:.15s;
+  }
+  .chip.on{background:var(--green-light);color:var(--green-dark);border-color:#BFE3D0;font-weight:700}
+
+  .stat{padding:12px 16px 4px;font-size:12.5px;color:var(--ink3);background:var(--card)}
+  .stat b{color:var(--green-dark);font-size:14px}
+
+  /* ===== 列表 ===== */
+  .list{flex:1;overflow-y:auto;padding:10px 12px 90px;-webkit-overflow-scrolling:touch}
+  .card{
+    background:var(--card);border-radius:14px;padding:14px;margin-bottom:10px;
+    display:flex;gap:12px;position:relative;box-shadow:0 1px 2px rgba(16,40,30,.05);
+    border:1px solid #F0F2F1;
+  }
+  .card:active{background:#FAFBFA}
+  .icon{
+    width:46px;height:46px;border-radius:12px;flex:none;display:flex;align-items:center;
+    justify-content:center;font-size:23px;background:var(--green-light);
+  }
+  .icon.t2{background:#FFF2E6} .icon.t3{background:#EAF3FF} .icon.t4{background:#F1EEFF}
+  .c-body{flex:1;min-width:0}
+  .c-title{font-size:16.5px;font-weight:700;line-height:1.35;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .tag-now{
+    font-size:10.5px;font-weight:700;color:#fff;background:var(--red);
+    padding:2px 6px;border-radius:5px;flex:none;
+  }
+  .c-meta{margin-top:6px;font-size:13px;color:var(--ink2);line-height:1.65}
+  .c-meta i{font-style:normal;color:var(--ink3)}
+  .c-foot{margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .who{font-size:12.5px;color:var(--ink3);display:flex;align-items:center;gap:5px}
+  .avatar{width:18px;height:18px;border-radius:50%;background:#D8E4DE;color:#3F6B57;
+    font-size:10px;display:flex;align-items:center;justify-content:center;flex:none}
+  .pay{text-align:right;flex:none}
+  .pay b{color:var(--orange);font-size:19px;font-weight:800;letter-spacing:-.3px}
+  .pay em{font-style:normal;color:var(--orange);font-size:11.5px}
+  .pay small{display:block;font-size:11px;color:var(--ink3);margin-top:1px}
+
+  /* ===== 详情 ===== */
+  .detail{flex:1;overflow-y:auto;padding-bottom:96px}
+  .d-head{background:var(--card);padding:16px 16px 18px}
+  .d-title{font-size:21px;font-weight:800;line-height:1.35}
+  .d-pay{margin-top:10px;display:flex;align-items:baseline;gap:6px}
+  .d-pay b{font-size:30px;color:var(--orange);font-weight:800}
+  .d-pay span{color:var(--orange);font-size:14px}
+  .d-pay small{margin-left:auto;color:var(--ink3);font-size:12.5px}
+  .blk{background:var(--card);margin-top:10px;padding:6px 16px}
+  .blk h4{margin:12px 0 4px;font-size:13px;color:var(--ink3);font-weight:600;letter-spacing:.5px}
+  .kv{display:flex;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .kv:last-child{border-bottom:0}
+  .kv .k{width:76px;flex:none;color:var(--ink3)}
+  .kv .v{flex:1;color:var(--ink);line-height:1.6}
+  .note{font-size:14px;line-height:1.85;color:#33383D;padding:4px 0 14px}
+  .safe{
+    margin:12px 12px 0;background:#FFF8EC;border:1px solid #FCE7C4;border-radius:12px;
+    padding:12px 14px;font-size:12.8px;color:#8A5A12;line-height:1.75;
+  }
+  .safe b{color:#7A4A05}
+
+  /* ===== 底部操作条 ===== */
+  .actionbar{
+    position:absolute;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);
+    border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    display:flex;gap:10px;
+  }
+  .btn{
+    flex:1;height:52px;border-radius:12px;border:0;font-size:17px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;gap:7px;
+  }
+  .btn-primary{background:var(--green);color:#fff;box-shadow:0 4px 12px rgba(14,125,79,.28)}
+  .btn-primary:active{background:var(--green-dark)}
+  .btn-ghost{background:#F1F4F2;color:var(--green-dark);flex:none;width:132px}
+
+  /* ===== 发布页 ===== */
+  .form{flex:1;overflow-y:auto;padding:12px 12px 110px}
+  .fgroup{background:var(--card);border-radius:14px;padding:4px 16px;margin-bottom:12px}
+  .frow{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .frow:last-child{border-bottom:0}
+  .flabel{width:74px;flex:none;font-size:15px;color:#33383D}
+  .frow input,.frow select,.frow textarea{
+    flex:1;border:0;outline:0;font-size:16px;font-family:inherit;color:var(--ink);
+    background:transparent;min-width:0;
+  }
+  .frow input::placeholder,.frow textarea::placeholder{color:#BFC5CB}
+  .frow textarea{resize:none;height:74px;line-height:1.6}
+  .pick{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0 16px}
+  .pick .chip{font-size:14px}
+  .pick .chip.on{background:var(--green);color:#fff;border-color:var(--green)}
+  .submit{
+    width:100%;height:54px;border-radius:14px;border:0;background:var(--green);color:#fff;
+    font-size:17.5px;font-weight:700;margin-top:4px;
+  }
+
+  /* ===== 拨号弹层 ===== */
+  .mask{
+    position:absolute;inset:0;background:rgba(0,0,0,.42);display:none;
+    align-items:flex-end;justify-content:center;z-index:40;
+  }
+  .mask.on{display:flex}
+  .sheet{
+    width:100%;background:#fff;border-radius:18px 18px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom));
+    animation:up .22s ease-out;
+  }
+  @keyframes up{from{transform:translateY(30px);opacity:.4}to{transform:none;opacity:1}}
+  .sheet h3{margin:0;font-size:17.5px;text-align:center}
+  .sheet .num{
+    text-align:center;font-size:31px;font-weight:800;letter-spacing:1px;margin:14px 0 6px;
+    color:var(--ink);
+  }
+  .sheet .hint{text-align:center;font-size:12.5px;color:var(--ink3);line-height:1.7;margin-bottom:18px}
+  .sheet .btn{width:100%;margin-bottom:10px}
+  .sheet .btn-ghost{width:100%;flex:none}
+
+  /* ===== toast ===== */
+  .toast{
+    position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) scale(.94);
+    background:rgba(28,32,30,.9);color:#fff;padding:13px 20px;border-radius:12px;
+    font-size:14.5px;line-height:1.6;max-width:80%;text-align:center;z-index:60;
+    opacity:0;pointer-events:none;transition:.2s;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+
+  .hide{display:none!important}
+  .empty{text-align:center;color:var(--ink3);font-size:14px;padding:60px 20px}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ========== 顶栏 ========== -->
+  <div class="appbar" id="appbar">
+    <div class="row1">
+      <button class="back hide" id="btnBack" aria-label="返回">‹</button>
+      <div class="brand" id="barTitle">不磨村零工对接<span>东方市 · 感城镇</span></div>
+      <button class="plus" id="btnPlus" aria-label="发布招工">＋</button>
+    </div>
+    <div class="sub"><span class="dot"></span>仅本村及周边村落可见 · 信息不出镇</div>
+  </div>
+
+  <!-- ========== 列表页 ========== -->
+  <section id="viewList">
+    <div class="filters" id="filters">
+      <div class="chip on" data-t="全部">全部</div>
+      <div class="chip" data-t="采摘">芒果采摘</div>
+      <div class="chip" data-t="打包">打包分拣</div>
+      <div class="chip" data-t="施肥">果园施肥</div>
+      <div class="chip" data-t="除草">除草管护</div>
+      <div class="chip" data-t="搬运">搬运装车</div>
+    </div>
+    <div class="stat" id="stat"></div>
+    <div class="list" id="list"></div>
+  </section>
+
+  <!-- ========== 详情页 ========== -->
+  <section id="viewDetail" class="hide">
+    <div class="detail" id="detailBody"></div>
+    <div class="actionbar" id="detailBar">
+      <button class="btn btn-ghost" id="btnBack2">返回列表</button>
+      <button class="btn btn-primary" id="btnCall">📞 电话联系</button>
+    </div>
+  </section>
+
+  <!-- ========== 发布页 ========== -->
+  <section id="viewPublish" class="hide">
+    <div class="form">
+      <div class="fgroup">
+        <div class="frow"><span class="flabel">干什么活</span>
+          <span id="typePicked" style="color:#BFC5CB;font-size:16px">请选择工种</span>
+        </div>
+        <div class="pick" id="typePick">
+          <div class="chip" data-v="采摘">🥭 芒果采摘</div>
+          <div class="chip" data-v="打包">📦 打包分拣</div>
+          <div class="chip" data-v="施肥">🌿 果园施肥</div>
+          <div class="chip" data-v="除草">🧹 除草管护</div>
+          <div class="chip" data-v="搬运">🚚 搬运装车</div>
+        </div>
+      </div>
+
+      <div class="fgroup">
+        <div class="frow"><span class="flabel">招几人</span><input id="fNum" type="number" inputmode="numeric" placeholder="例如 8"></div>
+        <div class="frow"><span class="flabel">日薪（元）</span><input id="fPay" type="number" inputmode="numeric" placeholder="例如 240"></div>
+        <div class="frow"><span class="flabel">哪天干</span><input id="fDate" type="date"></div>
+        <div class="frow"><span class="flabel">在哪干</span>
+          <select id="fPlace">
+            <option>不磨村（本村）</option>
+            <option>民兴村（约2.5公里）</option>
+            <option>感城镇周边（约5公里）</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="fgroup">
+        <div class="frow"><span class="flabel">联系人</span><input id="fName" placeholder="怎么称呼"></div>
+        <div class="frow"><span class="flabel">电话</span><input id="fTel" type="tel" inputmode="tel" placeholder="方便干活的乡亲联系你"></div>
+        <div class="frow"><span class="flabel">补充说明</span><textarea id="fNote" placeholder="例如：管午饭、自备手套、日结"></textarea></div>
+      </div>
+
+      <button class="submit" id="btnSubmit">发布招工</button>
+      <p style="text-align:center;font-size:12px;color:#9AA0A6;line-height:1.8;margin:14px 0 0">
+        发布后，本村及周边村落的零工可立即看到<br>超出镇域范围的人看不到这条信息
+      </p>
+    </div>
+  </section>
+
+  <!-- ========== 拨号弹层 ========== -->
+  <div class="mask" id="callMask">
+    <div class="sheet">
+      <h3 id="callName">联系 王大哥</h3>
+      <div class="num" id="callNum">138****6721</div>
+      <div class="hint">演示版号码已脱敏<br>正式版点击即调起手机拨号盘，无需记号码</div>
+      <button class="btn btn-primary" id="btnDial">拨打</button>
+      <button class="btn btn-ghost" id="btnCancel">取消</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+/* ============ 演示数据（9条，全部为模拟，电话已脱敏） ============ */
+const DATA = [
+  {id:1,type:'采摘',icon:'🥭',title:'芒果采摘 · 急招 6 人',urgent:true,
+   place:'不磨村 · 东坡果园',date:'明天 7:00—17:00',days:'工期3天',pay:260,
+   who:'王大哥',tel:'138****6721',dist:'0.8公里',settle:'当日现金结算',
+   note:'采台农一号，树不高，新手也能干。果园管一顿午饭，自带手套和草帽。今天下午6点前定人，人够就开工。'},
+  {id:2,type:'打包',icon:'📦',title:'芒果打包 · 招 10 人',urgent:false,
+   place:'不磨村 · 村口收购点',date:'明天 8:00—18:00',days:'工期5天',pay:220,
+   who:'李姐',tel:'139****3382',dist:'1.1公里',settle:'当日结算',
+   note:'洗果、套网套、装箱，坐着干，不晒。手脚麻利的妇女、老人都能干，来人先到先做。'},
+  {id:3,type:'采摘',icon:'🥭',title:'芒果采摘 · 招 12 人',urgent:true,
+   place:'民兴村 · 果园（约2.5公里）',date:'明天 6:30—16:30',days:'工期4天',pay:280,
+   who:'陈老板',tel:'137****9015',dist:'2.5公里',settle:'日结，干完当场给',
+   note:'园子大，缺人多。有摩托车的最好自己来，路好走。中午管饭，水自带。'},
+  {id:4,type:'搬运',icon:'🚚',title:'装车搬运 · 招 5 人',urgent:false,
+   place:'不磨村 · 村口装车点',date:'今天下午 15:00',days:'半天活',pay:300,
+   who:'林师傅',tel:'135****4480',dist:'0.6公里',settle:'干完即结',
+   note:'一车芒果装车，五个人两小时能干完，按天算钱。力气活，愿意来的先打电话。'},
+  {id:5,type:'施肥',icon:'🌿',title:'果园施肥 · 招 4 人',urgent:false,
+   place:'不磨村 · 西边果园',date:'后天 7:00—16:00',days:'工期2天',pay:210,
+   who:'符叔',tel:'133****2276',dist:'1.4公里',settle:'两天干完一起结',
+   note:'挖沟撒肥，活不重但要耐晒。工具果园提供，人来就行。'},
+  {id:6,type:'打包',icon:'📦',title:'打包分拣 · 招 8 人',urgent:false,
+   place:'感城镇 · 分拣中心（约5公里）',date:'明天 8:00—17:00',days:'工期7天',pay:230,
+   who:'周主管',tel:'136****7734',dist:'5.0公里',settle:'日结',
+   note:'镇上的分拣中心，活稳定，可以连着做一周。有电动车的最好，路程约15分钟。'},
+  {id:7,type:'除草',icon:'🧹',title:'果园除草 · 招 3 人',urgent:false,
+   place:'不磨村 · 南边果园',date:'本周六 7:00—11:00',days:'半天活',pay:200,
+   who:'吴婶',tel:'132****6608',dist:'1.0公里',settle:'干完就结',
+   note:'割草机+人工，半天就收工，适合想挣个零花的。'},
+  {id:8,type:'采摘',icon:'🥭',title:'芒果采摘 · 招 8 人',urgent:false,
+   place:'民兴村 · 果园（约2.5公里）',date:'本周日 7:00—16:00',days:'工期2天',pay:250,
+   who:'黄大哥',tel:'138****1157',dist:'2.6公里',settle:'日结',
+   note:'周末两天，缺8个人。不会采的现场教，半天就上手。'},
+  {id:9,type:'施肥',icon:'🌿',title:'果园施肥 · 招 2 人',urgent:false,
+   place:'不磨村 · 北坡果园',date:'下周一 7:00—15:00',days:'工期1天',pay:200,
+   who:'王大哥',tel:'138****6721',dist:'1.6公里',settle:'当日结算',
+   note:'就一天活，两个人搭手。管午饭。'}
+];
+
+const ICON_CLASS = {采摘:'',打包:'t2',施肥:'t3',除草:'t3',搬运:'t4'};
+
+let curFilter = '全部';
+let curDetail = null;
+
+const $ = s => document.querySelector(s);
+const listEl = $('#list'), statEl = $('#stat');
+
+function renderList(){
+  const arr = curFilter === '全部' ? DATA : DATA.filter(d => d.type === curFilter);
+  statEl.innerHTML = `附近 <b>${arr.length}</b> 条招工 · 今日新增 <b>${arr.filter(d=>d.urgent).length}</b> 条急招`;
+  if(!arr.length){ listEl.innerHTML = `<div class="empty">这个工种暂时没有招工<br>换个工种看看，或者自己发一条</div>`; return; }
+  listEl.innerHTML = arr.map(d => {
+    const parts = d.title.split(' · ');
+    const base = parts[0];
+    const cnt = (parts[1] || '').replace('急招', '招');
+    return `
+    <div class="card" data-id="${d.id}">
+      <div class="icon ${ICON_CLASS[d.type]||''}">${d.icon}</div>
+      <div class="c-body">
+        <div class="c-title">${base} ${cnt}${d.urgent?'<span class="tag-now">急</span>':''}
+          <span style="font-weight:400;font-size:12.5px;color:#9AA0A6">${d.days}</span>
+        </div>
+        <div class="c-meta">
+          <div>📍 ${d.place}　<i>${d.dist}</i></div>
+          <div>🕒 ${d.date}</div>
+        </div>
+        <div class="c-foot">
+          <div class="who"><span class="avatar">${d.who.slice(0,1)}</span>${d.who} · ${d.settle}</div>
+          <div class="pay"><b>${d.pay}</b><em>元/天</em><small>日结</small></div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  [...listEl.children].forEach(el => {
+    el.addEventListener('click', () => openDetail(+el.dataset.id));
+  });
+}
+
+function openDetail(id){
+  const d = DATA.find(x => x.id === id);
+  if(!d) return;
+  curDetail = d;
+  $('#detailBody').innerHTML = `
+    <div class="d-head">
+      <div class="d-title">${d.icon} ${d.title}</div>
+      <div class="d-pay"><b>${d.pay}</b><span>元/天</span><small>${d.settle}</small></div>
+    </div>
+    <div class="blk">
+      <div class="kv"><span class="k">干活地点</span><span class="v">${d.place}<br><span style="color:#9AA0A6;font-size:13px">距你约 ${d.dist}，本村及周边可见</span></span></div>
+      <div class="kv"><span class="k">干活时间</span><span class="v">${d.date}<br><span style="color:#9AA0A6;font-size:13px">${d.days}</span></span></div>
+      <div class="kv"><span class="k">工钱结算</span><span class="v">${d.settle}，一天 ${d.pay} 元</span></div>
+      <div class="kv"><span class="k">招工人</span><span class="v">${d.who}　${d.tel}</span></div>
+    </div>
+    <div class="blk">
+      <h4>招工说明</h4>
+      <div class="note">${d.note}</div>
+    </div>
+    <div class="safe">
+      <b>📋 线下对接提示</b><br>
+      本平台只做「信息碰头」，不发工资、不押证件、不收中介费。<br>
+      工钱当面谈妥、干完当场结清；遇到要先交钱、扣押身份证的，别去，回头告诉村里。
+    </div>`;
+  show('detail');
+}
+
+function show(view){
+  $('#viewList').classList.toggle('hide', view !== 'list');
+  $('#viewDetail').classList.toggle('hide', view !== 'detail');
+  $('#viewPublish').classList.toggle('hide', view !== 'publish');
+  $('#detailBar').classList.toggle('hide', view !== 'detail');
+  const bar = $('#appbar'), plus = $('#btnPlus'), back = $('#btnBack');
+  back.classList.toggle('hide', view === 'list');
+  if(view === 'list'){
+    bar.querySelector('.brand').innerHTML = '不磨村零工对接<span>东方市 · 感城镇</span>';
+    bar.querySelector('.sub').classList.remove('hide');
+    plus.classList.remove('hide');
+    renderList();
+  }else if(view === 'detail'){
+    bar.querySelector('.brand').innerHTML = '招工详情';
+    bar.querySelector('.sub').classList.add('hide');
+    plus.classList.add('hide');
+  }else{
+    bar.querySelector('.brand').innerHTML = '发布招工<span>只在本村及周边可见</span>';
+    bar.querySelector('.sub').classList.add('hide');
+    plus.classList.add('hide');
+  }
+}
+
+/* 弹层 */
+let pendingTel = '';
+function openCall(d){
+  pendingTel = d.tel;
+  $('#callName').textContent = '联系 ' + d.who;
+  $('#callNum').textContent = d.tel;
+  $('#callMask').classList.add('on');
+}
+function closeCall(){ $('#callMask').classList.remove('on'); }
+
+/* toast */
+let toastTimer = null;
+function toast(msg, ms=1800){
+  const t = $('#toast');
+  t.textContent = msg; t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('on'), ms);
+}
+
+/* 交互绑定 */
+document.querySelectorAll('#filters .chip').forEach(c => {
+  c.addEventListener('click', () => {
+    document.querySelectorAll('#filters .chip').forEach(x => x.classList.remove('on'));
+    c.classList.add('on');
+    curFilter = c.dataset.t;
+    renderList();
+  });
+});
+$('#btnPlus').addEventListener('click', () => show('publish'));
+$('#btnBack').addEventListener('click', () => show('list'));
+$('#btnBack2').addEventListener('click', () => show('list'));
+$('#btnCall').addEventListener('click', () => curDetail && openCall(curDetail));
+$('#btnDial').addEventListener('click', () => {
+  closeCall();
+  toast('已记录这次对接意向，请按约定时间到场');
+});
+$('#btnCancel').addEventListener('click', closeCall);
+$('#callMask').addEventListener('click', e => { if(e.target.id === 'callMask') closeCall(); });
+
+/* 发布表单 */
+let pickedType = '';
+document.querySelectorAll('#typePick .chip').forEach(c => {
+  c.addEventListener('click', () => {
+    document.querySelectorAll('#typePick .chip').forEach(x => x.classList.remove('on'));
+    c.classList.add('on');
+    pickedType = c.dataset.v;
+    const el = $('#typePicked');
+    el.textContent = c.textContent.trim();
+    el.style.color = '#1A1A1A';
+  });
+});
+
+$('#btnSubmit').addEventListener('click', () => {
+  const num = $('#fNum').value.trim();
+  const pay = $('#fPay').value.trim();
+  const date = $('#fDate').value;
+  const name = $('#fName').value.trim();
+  const tel = $('#fTel').value.trim();
+  if(!pickedType) return toast('先选一下干什么活');
+  if(!num || +num <= 0) return toast('填一下招几个人');
+  if(!pay || +pay <= 0) return toast('填一下一天给多少钱');
+  if(!name) return toast('填一下怎么称呼你');
+  if(!/^\d{7,11}$/.test(tel)) return toast('电话填 7—11 位数字');
+
+  const iconMap = {采摘:'🥭',打包:'📦',施肥:'🌿',除草:'🧹',搬运:'🚚'};
+  const place = $('#fPlace').value;
+  const distMap = {'不磨村（本村）':'0.5公里','民兴村（约2.5公里）':'2.5公里','感城镇周边（约5公里）':'5.0公里'};
+  const item = {
+    id: Date.now(), type: pickedType, icon: iconMap[pickedType],
+    title: pickedType + ' · 招 ' + num + ' 人', urgent: true,
+    place: place.replace(/（.*?）/,''), date: date ? date + ' 开工' : '时间面谈',
+    days: '新发布', pay: +pay, who: name, tel: tel.slice(0,3) + '****' + tel.slice(-4),
+    dist: distMap[place] || '3公里',
+    settle: '工钱当面谈', note: $('#fNote').value.trim() || '具体情况电话里说。'
+  };
+  DATA.unshift(item);
+  curFilter = '全部';
+  document.querySelectorAll('#filters .chip').forEach(x => x.classList.remove('on'));
+  document.querySelector('#filters .chip').classList.add('on');
+  show('list');
+  listEl.scrollTop = 0;
+  toast('发布成功！本村及周边的零工已经能看到这条招工', 2400);
+});
+
+/* 默认日期 = 明天（本地时区） */
+(function(){
+  const f = n => String(n).padStart(2,'0');
+  const fmt = d => d.getFullYear() + '-' + f(d.getMonth()+1) + '-' + f(d.getDate());
+  const t = new Date(); t.setDate(t.getDate() + 1);
+  const el = $('#fDate');
+  el.value = fmt(t);
+  el.min = fmt(new Date());
+})();
+
+show('list');
+
+/* 便于截图/演示直接定位：末尾加 #detail-3 或 #publish */
+(function(){
+  const h = decodeURIComponent(location.hash.slice(1));
+  if(h.indexOf('detail') === 0){ openDetail(+(h.split('-')[1] || 1)); }
+  else if(h === 'publish'){ show('publish'); }
+})();
+</script>
+</body>
+</html>
